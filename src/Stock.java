@@ -1,25 +1,42 @@
-import org.w3c.dom.ls.LSOutput;
-
 import java.util.Scanner;
 
 public class Stock {
-    String name;
-    double numberOfShare;
-    double sharePrice;
+    private String stockName;
+    private int numberOfShare;
+    private double sharePrice;
 
-    public Stock(String name, double numberOfShare, double sharePrice){
-        this.name = name;
+    public Stock(String stockName, int numberOfShare, double sharePrice){
+        this.stockName = stockName;
         this.numberOfShare = numberOfShare;
         this.sharePrice = sharePrice;
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter the number of stocks: ");
-        int N = sc.nextInt();
-
-
+    public String getStockName() {
+        return stockName;
     }
 
+    public void setStockName(String stockName) {
+        this.stockName = stockName;
+    }
 
+    public int getNumberOfShare() {
+        return numberOfShare;
+    }
+
+    public void setNumberOfShare(int numberOfShare) {
+        this.numberOfShare = numberOfShare;
+    }
+
+    public double getSharePrice() {
+        return sharePrice;
+    }
+
+    public void setSharePrice(double sharePrice) {
+        this.sharePrice = sharePrice;
+    }
+
+    public double calculateStockValue(){
+        double total = numberOfShare*sharePrice;
+        return total;
+    }
 }
